@@ -1,0 +1,969 @@
+/*Pour le fichier CSS j'ai repris plusieurs choses que j'avais déjà fais pour mon site du 1 er semestre et j'ai essayé d'aller plus loin. Que j'ai pu apprendre via les cours su S2 et en dehors des cours.*/
+/*On importe les 2 polices dès le début pour pouvoir les réutiliser facilement et en cas de changement cela est plus facile.*/
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
+/* On définit les couleurs dés le début aussi pour pouvoir les réutiliser et les changer facilement pour tout le site*/
+:root {
+    --bleu: #001742;
+    --bleu-fonce: #000D25;
+    --bleu-carte: #0D1E45;
+    --bleu-bord: #1A2F5E;
+    --rouge: #E3051B;
+    --or: #C8A951;
+    --blanc: #FFFFFF;
+    --gris: #8A97B0;
+    --gris-clair: #CBD5E8;
+    --police-titre: 'Oswald', sans-serif;
+    --police-texte: 'Arial', sans-serif;
+}
+*,
+/*Pour éviter des bugs d'affichage*/
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: var(--police-texte);
+    background-color: var(--bleu-fonce);
+    color: var(--blanc);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+/*Pour éviter d'avoir des liens souligner qui rendent moches*/
+a {
+    text-decoration: none;
+}
+.contenant {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+.accroche {
+    font-family: var(--police-titre);
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 12px;
+}
+.or {
+    color: var(--or);
+}
+.bouton {
+    display: inline-block;
+    font-family: var(--police-titre);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.bouton-principal {
+    background-color: var(--rouge);
+    color: var(--blanc);
+}
+/* ── Navbar (Header) ────────────────────────────────────────── */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bleu);
+    border-bottom: 2px solid var(--or);
+    height: 7vh;
+    display: flex;
+    align-items: center;
+}
+.navbar-contenu {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-logo {
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--or);
+}
+.navbar-liens {
+    list-style: none; /*Pour */
+    display: flex;
+    gap: 36px;
+}
+/* Le style du texte */
+.navbar-liens a {
+    position: relative;
+    font-family: var(--police-titre);
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris-clair);
+    transition: color 0.3s ease;
+    padding-bottom: 4px; /* C'est cet espace qui décolle la barre du texte ! */
+}
+/* La barre dorée (cachée par défaut) */
+.navbar-liens a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; /* La barre se place tout en bas de l'espace créé par le padding */
+    left: 0;
+    width: 100%;
+    height: 2px; /* L'épaisseur de la barre sur ton image */
+    background-color: var(--or);
+    transform: scaleX(0);
+    transform-origin: left; /* L'animation partira toujours de la gauche */
+    transition: transform 0.3s ease;
+}
+/* Les couleurs au survol ET si la page est active */
+.navbar-liens a:hover,
+.navbar-liens a.actif {
+    color: var(--or);
+}
+/* Affichage de la barre au survol ET si la page est active */
+.navbar-liens a:hover::after,
+.navbar-liens a.actif::after {
+    transform: scaleX(1);
+}
+.bouton-nav {
+    font-family: var(--police-titre);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    background-color: transparent;
+    color: var(--or);
+    border: 2px solid var(--or);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* Effet au hover */
+.bouton-nav:hover {
+    background-color: var(--or);
+    color: var(--bleu-fonce);
+}
+/* ── Hero ───────────────────────────────────────────────────── */
+.section-hero {
+    position: relative;
+    height: 90vh;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+.hero-fond {
+    position: absolute;
+    inset: 0; /*Pour que l'element occupe tout l'espace disponible*/
+    background-image: url('../img/parc.webp');
+    background-position: center;
+    filter: brightness(0.35);
+}
+.hero-voile {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 23, 66, 0.85), rgba(0, 13, 37, 0.6));
+}
+.hero-contenu {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+.titre-hero {
+    font-family: var(--police-titre);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.sous-titre-hero {
+    font-size: 1rem;
+    color: var(--gris-clair);
+    max-width: 500px;
+    margin-bottom: 36px;
+    font-weight: 300;
+}
+/* ── Barre de stats ──────────────────────────────────── */
+.barre-stats {
+    background-color: var(--bleu);
+    border-top: 2px solid var(--or);
+    border-bottom: 1px solid var(--bleu-bord);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+}
+.element-stat {
+    padding: 28px 0;
+    border-right: 1px solid var(--bleu-bord);
+}
+.chiffre-stat {
+    font-family: var(--police-titre);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--or);
+    line-height: 1;
+}
+.libelle-stat {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-top: 6px;
+}
+/* ── Section mythique ───────────────────────────────────────── */
+.section-mythique {
+    background-color: var(--bleu);
+    padding: 80px 0;
+}
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.titre-section {
+    font-family: var(--police-titre);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+.texte-section {
+    color: var(--gris-clair);
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 24px;
+}
+.photo-section {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: brightness(0.85);
+}
+.grille-atouts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background-color: var(--bleu-bord);
+    margin-top: 32px;
+}
+.carte-atout {
+    background-color: var(--bleu-carte);
+    padding: 24px;
+    text-align: center;
+}
+.icone-atout {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+.drapeau {
+    width: 23%;
+}
+.titre-atout {
+    font-family: var(--police-titre);
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--or);
+}
+/* ── Bandeau CTA ────────────────────────────────────────────── */
+.section-cta {
+    background-color: var(--bleu);
+    border-top: 1px solid var(--bleu-bord);
+    padding: 80px 0;
+    text-align: center;
+}
+.titre-cta {
+    font-family: var(--police-titre);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+.texte-cta {
+    color: var(--gris-clair);
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+}
+/* ──Footer ──────────────────────────────────── */
+.pied-page {
+    border-top: 1px solid var(--bleu-bord);
+    padding: 24px 0;
+    margin-top: auto;
+}
+.pied-page-contenu {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+.liens-legaux {
+    display: flex;
+    gap: 24px;
+}
+.liens-legaux a {
+    color: var(--gris);
+    transition: color 0.3s ease;
+}
+.liens-legaux a:hover {
+    color: var(--or);
+}
+/* ── Page Réservation ───────────────────────────────────────── */
+/* Hero Réservation */
+.reservation-entete {
+    background-color: var(--bleu);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 250px;
+    height: 30vh;
+    border-bottom: 1px solid var(--bleu-bord);
+    text-align: center;
+}
+.titre-reservation {
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+.sous-titre-reservation {
+    color: var(--gris-clair);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+/* Grille des offres */
+.section-offres {
+    padding: 60px 0 100px 0;
+}
+.grille-offres {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+/* Cartes */
+.carte-offre {
+    background-color: var(--bleu-carte);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* Effet au hover : la carte monte légèrement avec une petite ombre */
+.carte-offre:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+.carte-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /*Pour que l'image ne soit pas étirée*/
+}
+.carte-contenu {
+    padding: 40px;
+}
+.carte-titre {
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+.carte-description {
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+.carte-liste {
+    margin-bottom: 40px;
+}
+.carte-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--bleu-bord);
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+}
+.offre-prix {
+    color: var(--or);
+    font-family: var(--police-titre);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+/* Bouton rouge */
+.bouton-hover-sombre {
+    transition: transform 0.3s ease, filter 0.4s ease; 
+} 
+.bouton-hover-sombre:hover {
+    filter: brightness(0.95); /* Assombrit le bouton*/
+    transform: translateY(-2px);
+}
+/* Bouton Contour Or */
+.bouton-contour-or {
+    display: inline-block;
+    font-family: var(--police-titre);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 32px; 
+    background-color: transparent;
+    color: var(--or);
+    border: 2px solid var(--or);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* Effet hover*/
+.bouton-contour-or:hover {
+    background-color: var(--or);
+    color: var(--bleu-fonce);
+}
+/* ── Page Stadium Tour ─────────────────────────── */
+.barre-ariane {
+    background-color: var(--bleu-fonce);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--bleu-bord);
+}
+.fil-ariane {
+    font-size: 0.85rem;
+    display: flex;
+    gap: 8px;
+}
+.fil-ariane a {
+    color: var(--or);
+    transition: color 0.3s ease;
+}
+.fil-ariane a:hover {
+    color: var(--blanc);
+}
+.fil-ariane-sep {
+    color: var(--gris);
+}
+.fil-ariane-actif {
+    color: var(--gris-clair);
+}
+.stadium-hero {
+    background-color: var(--bleu);
+    padding: 60px 0 40px 0;
+    height: 30vh;
+    border-bottom: 1px solid var(--bleu-bord);
+    text-align: center;
+}
+.stadium-formulaire-section {
+    padding: 60px 0 100px 0;
+}
+.section-titre-or {
+    font-family: var(--police-titre);
+    font-size: 0.85rem;
+    color: var(--or);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 30px; 
+    margin-bottom: 20px; 
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bleu-bord);
+}
+.grille-choix-offres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+.radio-cache {
+    position: absolute;
+    opacity: 0;
+}
+.carte-choix-offre {
+    cursor: pointer;
+}
+.carte-contenu-offre {
+    background-color: var(--bleu-carte);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.carte-choix-offre:hover .carte-contenu-offre {
+    border-color: var(--or);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+.radio-cache:checked + .carte-contenu-offre {
+    border-color: var(--or);
+    box-shadow: 0 0 15px rgba(200, 169, 81, 0.2);
+    background-color: var(--bleu-bord); 
+}
+.carte-img-offre {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.carte-infos-offre {
+    padding: 25px;
+}
+.carte-nom-offre {
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.carte-prix-offre {
+    font-family: var(--police-titre);
+    color: var(--or);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.carte-meta-offre {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+.carte-desc-offre {
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+    line-height: 1.5;
+}
+.grille-infos-visite {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.champ-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+.champ-form label {
+    font-family: var(--police-titre);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+.champ-form input,
+.champ-form select {
+    padding: 15px;
+    background-color: var(--bleu-carte);
+    border: 1px solid var(--bleu-bord);
+    border-radius: 4px;
+    color: var(--blanc);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+}
+.champ-form input:focus,
+.champ-form select:focus {
+    outline: none;
+    border-color: var(--or);
+}
+.champ-creneau {
+    max-width: 50%;
+}
+.bouton-reserver {
+    margin-top: 30px;
+}
+/* ── Page B2B ───────────────────────────────────────────────── */
+.b2b-formulaire-section {
+    padding: 60px 0 100px 0;
+}
+/* Grille pour les cartes d'offres B2B*/
+.grille-choix-offres-b2b {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 10px;
+}
+/* Grille pour les zones */
+.grille-choix-zones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 10px;
+}
+/* Image plus petite pour les cartes de zone */
+.carte-img-zone {
+    height: 130px;
+}
+/* Affichage de la surface de la zone */
+.carte-surface-zone {
+    font-family: var(--police-titre);
+    color: var(--gris);
+    margin-top: 4px;
+}
+/* Bandeau d'avertissement devis */
+.b2b-info {
+    background-color: rgba(200, 169, 81, 0.08);
+    border: 1px solid rgba(200, 169, 81, 0.3);
+    border-left: 3px solid var(--or);
+    border-radius: 4px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+    margin-top: 30px;
+    line-height: 1.5;
+}
+.b2b-info strong {
+    color: var(--or);
+}
+/* ── Page Mon Compte ────────────────────────────────────────── */
+/* Wrapper principal de la page avec un padding vertical */
+.compte-page {
+    padding: 60px 0 100px 0;
+}
+/* En-tête avec le prénom */
+.compte-entete {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    text-align: center;
+}
+.compte-titre {
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.compte-sous-titre {
+    color: var(--gris-clair);
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+/* Section réservations */
+.compte-section {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+/* Message quand il n'y a pas de réservations */
+.compte-vide {
+    color: var(--gris-clair);
+    font-size: 0.95rem;
+    padding: 10px 0;
+}
+/* Lien "Réserver maintenant →" en or */
+.compte-lien-or {
+    color: var(--or);
+    font-family: var(--police-titre);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+.compte-lien-or:hover {
+    color: var(--blanc);
+}
+/* Liste des réservations */
+.liste-reservations {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+/* Carte d'une réservation */
+.carte-reservation {
+    background-color: var(--bleu-carte);
+    border: 1px solid var(--bleu-bord);
+    border-radius: 6px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.reservation-nom {
+    font-family: var(--police-titre);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.reservation-date {
+    font-size: 0.85rem;
+    color: var(--or);
+    font-family: var(--police-titre);
+    letter-spacing: 1px;
+}
+/* Blocs carte (modifier infos + zone danger) */
+.compte-bloc {
+    max-width: 600px;
+    margin: 0 auto 24px auto;
+    background-color: var(--bleu-carte);
+    border: 1px solid var(--bleu-bord);
+    border-radius: 8px;
+    padding: 32px 36px;
+}
+/* Bloc zone de danger avec bordure rouge */
+.compte-bloc-danger {
+    border-color: rgba(227, 5, 27, 0.4);
+}
+/* Titre de section en rouge pour la zone de danger */
+.section-titre-danger {
+    font-family: var(--police-titre);
+    font-size: 0.85rem;
+    color: var(--rouge);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(227, 5, 27, 0.3);
+}
+/* Encart d'alerte dans la zone de danger */
+.compte-alerte-danger {
+    background-color: rgba(227, 5, 27, 0.08);
+    border: 1px solid rgba(227, 5, 27, 0.25);
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+/* ── Popup Connexion / Inscription ──────────────────────────────────────── */
+/* Overlay plein écran — masqué par défaut, rendu visible par JS*/
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 13, 37, 0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+/* Carte centrale de la popup */
+.popup-modal {
+    position: relative;
+    background-color: var(--bleu-carte);
+    border: 1px solid var(--bleu-bord);
+    border-radius: 10px;
+    padding: 36px 40px 40px 40px;
+    width: 100%;
+    max-width: 500px;
+    /* Petite animation à l'apparition */
+    animation: popupApparition 0.25s ease;
+}
+/* Animation d'apparition de la carte */
+@keyframes popupApparition {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Bouton de fermeture (X) */
+.popup-fermer {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: var(--gris);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 4px 8px;
+}
+.popup-fermer:hover {
+    color: var(--blanc);
+}
+/* En-tête */
+.popup-entete {
+    margin-bottom: 24px;
+}
+.popup-titre {
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.popup-sous-titre {
+    font-size: 0.82rem;
+    color: var(--gris);
+    font-weight: 300;
+}
+/* Onglets Connexion / Inscription */
+.popup-onglets {
+    display: flex;
+    border-bottom: 1px solid var(--bleu-bord);
+    margin-bottom: 28px;
+}
+.popup-onglet {
+    flex: 1;
+    font-family: var(--police-titre);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: transparent;
+    border: none;
+    color: var(--gris);
+    padding: 12px 0;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+}
+/* Soulignement de l'onglet actif */
+.popup-onglet-actif {
+    color: var(--blanc);
+}
+.popup-onglet-actif::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--or);
+    /* Petite animation sur l'onglet actif */
+    animation: ongletGlisse 0.2s ease;
+}
+@keyframes ongletGlisse {
+    from {
+        opacity: 0;
+        transform: scaleX(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+/* Champs du formulaire */
+.popup-champ {
+    margin-bottom: 18px;
+}
+.popup-label {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 8px;
+}
+.popup-input {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: var(--bleu);
+    border: 1px solid var(--bleu-bord);
+    border-radius: 4px;
+    color: var(--blanc);
+    font-family: var(--police-texte);
+    transition: border-color 0.2s ease;
+}
+.popup-input:focus {
+    outline: none;
+    border-color: var(--or);
+}
+/* Bouton submit en bas de la popup */
+.popup-bouton-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 15px;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: var(--or);
+    color: var(--bleu-fonce);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+.popup-bouton-submit:hover {
+    filter: brightness(0.9);
+}
+/* Classe ajoutée par PHP quand la popup doit rester ouverte après une erreur */
+.popup-overlay-active {
+    display: flex;
+}
+/* Message d'erreur dans la popup */
+.popup-erreur {
+    background-color: rgba(227, 5, 27, 0.12);
+    border: 1px solid rgba(227, 5, 27, 0.4);
+    border-radius: 4px;
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}           
+/* ── Alertes de confirmation ───────────────────────── */
+.alert {
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    margin-top: 10px; /* Pour le décoller un peu du titre au-dessus */
+    border-left: 4px solid;
+    font-family: var(--police-texte);
+}
+/* Le design de ton image (Message Vert) */
+.alert-succes {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: #28a745;
+    color: #4ade80;
+}
+.alert-erreur {
+    background-color: rgba(227, 5, 27, 0.1);
+    border-color: var(--rouge);
+    color: #ff8a8a;
+}
+/* ── Page Mentions Légales ──────────────────────────────────── */
+.stadium-hero-reduit {
+    height: 25vh;
+    min-height: 200px;
+}
+.page-mentions {
+    padding-top: 40px;
+}
+.texte-mentions {
+    color: var(--gris-clair);
+    font-weight: 300;
+}
+/* ── Popup de Suppression (Générée en JS) ────────────────────── */
+.popup-suppression {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--bleu-carte);
+    border: 2px solid var(--rouge);
+    padding: 30px;
+    z-index: 1000;
+    text-align: center;
+    border-radius: 8px;
+    /* On réutilise l'animation créée pour l'autre popup */
+    animation: popupApparition 0.25s ease;
+}
+.popup-suppression-texte {
+    color: var(--blanc);
+    margin-bottom: 20px;
+}
+.popup-bouton-annuler {
+    margin-right: 15px;
+}
